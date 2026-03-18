@@ -1,101 +1,100 @@
 import Image from "next/image";
 
-export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+const TEAM_LOGOS: Record<string, string> = {
+  "Lahore Qalandars":   "/logos/lahore-qalandars.png",
+  "Karachi Kings":      "/logos/karachi-kings.png",
+  "Islamabad United":   "/logos/islamabad-united.png",
+  "Quetta Gladiators":  "/logos/quetta-gladiators.png",
+  "Peshawar Zalmi":     "/logos/peshawar-zalmi.png",
+  "Multan Sultans":     "/logos/multan-sultan.png",
+  "Hyderabad Kingsmen": "/logos/Hyderabad-Kingsmen.png",
+  "Rawalpindi Pindiz":  "/logos/Rawalpindi-Pindiz-Logo.png",
+};
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+export default function HomePage() {
+  const fakeMatches = [
+    { home: "Lahore Qalandars",   away: "Hyderabad Kingsmen",  time: "8:00 PM PKT", date: "Mar 26" },
+    { home: "Quetta Gladiators",  away: "Karachi Kings",       time: "8:00 PM PKT", date: "Mar 27" },
+    { home: "Peshawar Zalmi",     away: "Rawalpindi Pindiz",   time: "3:00 PM PKT", date: "Mar 28" },
+    { home: "Multan Sultans",     away: "Islamabad United",    time: "8:00 PM PKT", date: "Mar 28" },
+  ];
+
+  return (
+    <main className="pt-12 sm:pt-14 min-h-screen bg-dark-default">
+      {/* Fake nav */}
+      <nav className="bg-dark-header border-b border-white/10 px-4 sm:px-6 h-14 flex items-center gap-6">
+        <Image src="/logos/Asset 5-8 (1).png" alt="myco.io" width={80} height={32} className="object-contain" />
+        <div className="flex gap-4 text-sm text-gray-400">
+          <a href="#" className="hover:text-white transition-colors">Home</a>
+          <a href="#" className="hover:text-white transition-colors">Live</a>
+          <a href="#" className="hover:text-white transition-colors">Schedule</a>
+          <a href="#" className="hover:text-white transition-colors">Teams</a>
+        </div>
+        <div className="ml-auto">
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/subscribe"
+            className="text-sm font-semibold text-psl-green hover:brightness-110 transition-[filter]"
           >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            Subscribe
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
+      </nav>
+
+      {/* Hero */}
+      <section className="px-4 sm:px-6 py-10 sm:py-16 text-center">
+        <p className="text-psl-green text-xs font-semibold tracking-widest uppercase mb-3">
+          Pakistan Super League 2026
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-4">
+          Stream Every Match.<br className="hidden sm:block" /> Live. In HD.
+        </h1>
+        <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto mb-8">
+          Don&apos;t miss a single ball of PSL 2026. Subscribe to myco.io and watch
+          all matches live from anywhere.
+        </p>
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/subscribe"
+          className="inline-block bg-psl-green text-black font-bold px-8 py-3 rounded-full text-sm sm:text-base hover:brightness-110 transition-[filter] active:scale-95"
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          Start Watching — Free Trial
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Upcoming matches */}
+      <section className="px-4 sm:px-6 pb-16 max-w-2xl mx-auto">
+        <h2 className="text-base font-semibold text-gray-300 mb-4 uppercase tracking-wide">
+          Upcoming Matches
+        </h2>
+        <div className="flex flex-col gap-3">
+          {fakeMatches.map((m, i) => (
+            <div
+              key={i}
+              className="bg-dark-card rounded-xl p-4 flex items-center justify-between gap-3"
+            >
+              <div className="flex flex-col gap-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  {TEAM_LOGOS[m.home] && (
+                    <Image src={TEAM_LOGOS[m.home]} alt={m.home} width={40} height={40} className="object-contain shrink-0" />
+                  )}
+                  <span className="font-semibold text-sm sm:text-base">{m.home}</span>
+                  <span className="text-gray-500 text-xs font-normal">vs</span>
+                  {TEAM_LOGOS[m.away] && (
+                    <Image src={TEAM_LOGOS[m.away]} alt={m.away} width={40} height={40} className="object-contain shrink-0" />
+                  )}
+                  <span className="font-semibold text-sm sm:text-base">{m.away}</span>
+                </div>
+                <p className="text-xs text-gray-400">{m.date} · {m.time}</p>
+              </div>
+              <a
+                href="/subscribe"
+                className="shrink-0 text-xs font-bold text-psl-green border border-psl-green/40 rounded-full px-3 py-1 hover:bg-psl-green/10 transition-colors"
+              >
+                Notify Me
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
