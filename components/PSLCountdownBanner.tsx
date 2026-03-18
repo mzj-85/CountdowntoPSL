@@ -5,24 +5,73 @@ import Image from "next/image";
 
 // ── Match schedule (UTC ISO strings; PKT = UTC+5) ──────────────────────────
 const PSL_MATCHES = [
+  // Group stage
   { id:  1, home: "Lahore Qalandars",   away: "Hyderabad Kingsmen",  utcISO: "2026-03-26T15:00:00Z" },
   { id:  2, home: "Quetta Gladiators",  away: "Karachi Kings",       utcISO: "2026-03-27T15:00:00Z" },
   { id:  3, home: "Peshawar Zalmi",     away: "Rawalpindi Pindiz",   utcISO: "2026-03-28T10:00:00Z" },
   { id:  4, home: "Multan Sultans",     away: "Islamabad United",    utcISO: "2026-03-28T15:00:00Z" },
-  { id:  5, home: "Hyderabad Kingsmen", away: "Quetta Gladiators",   utcISO: "2026-03-29T10:00:00Z" },
+  { id:  5, home: "Quetta Gladiators",  away: "Hyderabad Kingsmen",  utcISO: "2026-03-29T10:00:00Z" },
   { id:  6, home: "Lahore Qalandars",   away: "Karachi Kings",       utcISO: "2026-03-29T15:00:00Z" },
   { id:  7, home: "Islamabad United",   away: "Peshawar Zalmi",      utcISO: "2026-03-31T15:00:00Z" },
   { id:  8, home: "Multan Sultans",     away: "Hyderabad Kingsmen",  utcISO: "2026-04-01T15:00:00Z" },
   { id:  9, home: "Islamabad United",   away: "Quetta Gladiators",   utcISO: "2026-04-02T10:00:00Z" },
   { id: 10, home: "Rawalpindi Pindiz",  away: "Karachi Kings",       utcISO: "2026-04-02T15:00:00Z" },
+  { id: 11, home: "Multan Sultans",     away: "Lahore Qalandars",    utcISO: "2026-04-03T15:00:00Z" },
+  { id: 12, home: "Rawalpindi Pindiz",  away: "Islamabad United",    utcISO: "2026-04-04T15:00:00Z" },
+  { id: 13, home: "Multan Sultans",     away: "Quetta Gladiators",   utcISO: "2026-04-05T15:00:00Z" },
+  { id: 14, home: "Multan Sultans",     away: "Rawalpindi Pindiz",   utcISO: "2026-04-06T15:00:00Z" },
+  { id: 15, home: "Hyderabad Kingsmen", away: "Peshawar Zalmi",      utcISO: "2026-04-08T15:00:00Z" },
+  { id: 16, home: "Lahore Qalandars",   away: "Islamabad United",    utcISO: "2026-04-09T10:00:00Z" },
+  { id: 17, home: "Karachi Kings",      away: "Peshawar Zalmi",      utcISO: "2026-04-09T15:00:00Z" },
+  { id: 18, home: "Quetta Gladiators",  away: "Rawalpindi Pindiz",   utcISO: "2026-04-10T15:00:00Z" },
+  { id: 19, home: "Peshawar Zalmi",     away: "Lahore Qalandars",    utcISO: "2026-04-11T10:00:00Z" },
+  { id: 20, home: "Karachi Kings",      away: "Hyderabad Kingsmen",  utcISO: "2026-04-11T15:00:00Z" },
+  { id: 21, home: "Hyderabad Kingsmen", away: "Islamabad United",    utcISO: "2026-04-12T15:00:00Z" },
+  { id: 22, home: "Peshawar Zalmi",     away: "Multan Sultans",      utcISO: "2026-04-13T15:00:00Z" },
+  { id: 23, home: "Peshawar Zalmi",     away: "Quetta Gladiators",   utcISO: "2026-04-15T15:00:00Z" },
+  { id: 24, home: "Hyderabad Kingsmen", away: "Rawalpindi Pindiz",   utcISO: "2026-04-16T10:00:00Z" },
+  { id: 25, home: "Karachi Kings",      away: "Islamabad United",    utcISO: "2026-04-16T15:00:00Z" },
+  { id: 26, home: "Lahore Qalandars",   away: "Quetta Gladiators",   utcISO: "2026-04-17T15:00:00Z" },
+  { id: 27, home: "Lahore Qalandars",   away: "Rawalpindi Pindiz",   utcISO: "2026-04-18T15:00:00Z" },
+  { id: 28, home: "Multan Sultans",     away: "Karachi Kings",       utcISO: "2026-04-19T10:00:00Z" },
+  { id: 29, home: "Quetta Gladiators",  away: "Hyderabad Kingsmen",  utcISO: "2026-04-19T15:00:00Z" },
+  { id: 30, home: "Lahore Qalandars",   away: "Quetta Gladiators",   utcISO: "2026-04-21T10:00:00Z" },
+  { id: 31, home: "Rawalpindi Pindiz",  away: "Multan Sultans",      utcISO: "2026-04-21T15:00:00Z" },
+  { id: 32, home: "Karachi Kings",      away: "Hyderabad Kingsmen",  utcISO: "2026-04-22T10:00:00Z" },
+  { id: 33, home: "Peshawar Zalmi",     away: "Multan Sultans",      utcISO: "2026-04-22T15:00:00Z" },
+  { id: 34, home: "Rawalpindi Pindiz",  away: "Islamabad United",    utcISO: "2026-04-23T10:00:00Z" },
+  { id: 35, home: "Lahore Qalandars",   away: "Karachi Kings",       utcISO: "2026-04-23T15:00:00Z" },
+  { id: 36, home: "Islamabad United",   away: "Peshawar Zalmi",      utcISO: "2026-04-24T15:00:00Z" },
+  { id: 37, home: "Quetta Gladiators",  away: "Karachi Kings",       utcISO: "2026-04-25T10:00:00Z" },
+  { id: 38, home: "Lahore Qalandars",   away: "Hyderabad Kingsmen",  utcISO: "2026-04-25T15:00:00Z" },
+  { id: 39, home: "Rawalpindi Pindiz",  away: "Peshawar Zalmi",      utcISO: "2026-04-26T10:00:00Z" },
+  { id: 40, home: "Islamabad United",   away: "Multan Sultans",      utcISO: "2026-04-26T15:00:00Z" },
+  // Playoffs
+  { id: 41, home: "Qualifier",          away: "",                    utcISO: "2026-04-28T15:00:00Z" },
+  { id: 42, home: "Eliminator 1",       away: "",                    utcISO: "2026-04-29T15:00:00Z" },
+  { id: 43, home: "Eliminator 2",       away: "",                    utcISO: "2026-05-01T15:00:00Z" },
+  { id: 44, home: "PSL 2026",           away: "Final",               utcISO: "2026-05-03T15:00:00Z" },
 ];
 
 const TOURNAMENT_START_UTC = new Date("2026-03-26T15:00:00Z");
 const TOURNAMENT_END_UTC   = new Date("2026-05-03T23:59:59Z");
 const FINAL_UTC            = new Date("2026-05-03T15:00:00Z");
+const MATCH_DURATION_MS    = 3.5 * 60 * 60 * 1000;
 
 const DISMISS_KEY    = "psl2026_banner_dismissed_at";
 const DISMISS_TTL_MS = 24 * 60 * 60 * 1000;
+
+// ── Team short names (city stripped) ───────────────────────────────────────
+const TEAM_SHORT: Record<string, string> = {
+  "Lahore Qalandars":   "Qalandars",
+  "Karachi Kings":      "Kings",
+  "Islamabad United":   "United",
+  "Quetta Gladiators":  "Gladiators",
+  "Peshawar Zalmi":     "Zalmi",
+  "Multan Sultans":     "Sultans",
+  "Hyderabad Kingsmen": "Kingsmen",
+  "Rawalpindi Pindiz":  "Pindiz",
+};
 
 // ── Team identity ──────────────────────────────────────────────────────────
 const TEAM_META: Record<string, { color: string; abbr: string; ink: string; logo: string }> = {
@@ -37,7 +86,7 @@ const TEAM_META: Record<string, { color: string; abbr: string; ink: string; logo
 };
 
 // ── Types ──────────────────────────────────────────────────────────────────
-type Phase = "pre" | "during";
+type Phase = "pre" | "live" | "during";
 
 interface BannerState {
   phase: Phase;
@@ -46,6 +95,7 @@ interface BannerState {
   minutes: number;
   seconds: number;
   nextMatch?: { home: string; away: string };
+  liveMatch?: { home: string; away: string };
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -55,6 +105,17 @@ function pad(n: number) {
 
 function getBannerState(now: Date): BannerState | null {
   if (now >= TOURNAMENT_END_UTC) return null;
+
+  // Check for a currently live match first
+  const live = PSL_MATCHES.find((m) => {
+    const start = new Date(m.utcISO).getTime();
+    const n = now.getTime();
+    return n >= start && n < start + MATCH_DURATION_MS;
+  });
+  if (live) {
+    return { phase: "live", days: 0, hours: 0, minutes: 0, seconds: 0,
+             liveMatch: { home: live.home, away: live.away } };
+  }
 
   let phase: Phase;
   let target: Date;
@@ -174,6 +235,36 @@ function CTAButton({ phase, isLive }: { phase: Phase; isLive?: boolean }) {
   );
 }
 
+// ── Live center content ────────────────────────────────────────────────────
+function LiveContent({ match }: { match: { home: string; away: string } }) {
+  return (
+    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      <span className="flex items-center gap-1.5 shrink-0">
+        <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+        <span className="text-xs font-bold text-red-400 uppercase tracking-wide">Live</span>
+      </span>
+      <span className="text-gray-600 text-xs hidden sm:inline">·</span>
+      <TeamLogo name={match.home} size={32} />
+      <span className="text-xs font-medium text-white truncate max-w-[100px]">
+        <span className="sm:hidden">{TEAM_SHORT[match.home] ?? match.home}</span>
+        <span className="hidden sm:inline">{match.home}</span>
+      </span>
+      <span className="text-gray-500 text-xs font-bold">vs</span>
+      <TeamLogo name={match.away} size={32} />
+      <span className="text-xs font-medium text-white truncate max-w-[100px]">
+        <span className="sm:hidden">{TEAM_SHORT[match.away] ?? match.away}</span>
+        <span className="hidden sm:inline">{match.away}</span>
+      </span>
+      <a
+        href="/live"
+        className="shrink-0 rounded-full bg-red-600 text-white text-xs sm:text-sm font-bold px-3 py-1 sm:px-4 sm:py-1.5 hover:bg-red-500 transition-colors active:scale-95"
+      >
+        Watch Now
+      </a>
+    </div>
+  );
+}
+
 // ── Pre-phase center content ───────────────────────────────────────────────
 function PreContent({
   units,
@@ -212,16 +303,18 @@ function DuringContent({
     <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
       {/* Home team */}
       <TeamLogo name={match.home} size={32} />
-      <span className="hidden sm:block text-xs font-medium text-white truncate max-w-[120px]">
-        {match.home}
+      <span className="text-xs font-medium text-white truncate max-w-[120px]">
+        <span className="sm:hidden">{TEAM_SHORT[match.home] ?? match.home}</span>
+        <span className="hidden sm:inline">{match.home}</span>
       </span>
 
       <span className="text-gray-500 text-xs font-bold">vs</span>
 
       {/* Away team */}
       <TeamLogo name={match.away} size={32} />
-      <span className="hidden sm:block text-xs font-medium text-white truncate max-w-[120px]">
-        {match.away}
+      <span className="text-xs font-medium text-white truncate max-w-[120px]">
+        <span className="sm:hidden">{TEAM_SHORT[match.away] ?? match.away}</span>
+        <span className="hidden sm:inline">{match.away}</span>
       </span>
 
       {/* Separator */}
@@ -244,7 +337,7 @@ export default function PSLCountdownBanner() {
     if (!shouldShowBanner()) return;
 
     const tick = () => {
-      const next = getBannerState(new Date("2026-03-27T16:00:00Z"));
+      const next = getBannerState(new Date());
       setState((prev) => {
         if (prev?.seconds !== next?.seconds) setPulseKey((k) => k + 1);
         return next;
@@ -275,7 +368,9 @@ export default function PSLCountdownBanner() {
       <div className="relative bg-dark-header border-b border-white/10 h-12 sm:h-14 flex items-center justify-center px-10">
 
         {/* Centered content */}
-        {state.phase === "pre" ? (
+        {state.phase === "live" && state.liveMatch ? (
+          <LiveContent match={state.liveMatch} />
+        ) : state.phase === "pre" ? (
           <PreContent units={units} pulseKey={pulseKey} phase={state.phase} />
         ) : state.nextMatch ? (
           <DuringContent
